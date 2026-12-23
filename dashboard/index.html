@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FraudShield AI · Transaction monitor</title>
+    <link rel="icon" href="/assets/shield.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <aside id="sidebar">
+      <div class="brand">
+        <svg
+          viewBox="0 0 36 40"
+          width="34"
+          height="38"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M18 1 34 7v11c0 11-10 18-16 21C12 36 2 29 2 18V7Z"
+            fill="#7369ff"
+          />
+          <path d="M18 1v38C12 36 2 29 2 18V7Z" fill="#988fff" />
+          <path
+            d="m10 19 5 5 11-12"
+            stroke="white"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >FraudShield <b>AI</b>
+      </div>
+      <div class="eyebrow">Workspace</div>
+      <nav>
+        <a href="#overview" data-icon="grid">Overview</a>
+        <a href="#transactions" data-icon="swap">Transactions</a>
+        <a href="#network" data-icon="network">Device network</a>
+        <a href="#model" data-icon="bars">Model results</a>
+      </nav>
+      <section class="sim">
+        <div class="inline">
+          <strong>Replay</strong><small id="state">Paused</small>
+        </div>
+        <p id="replayText">Simulate incoming payments.</p>
+        <div class="row">
+          <button id="play">Start replay</button
+          ><button
+            id="step"
+            aria-label="Process next payment"
+            title="Process next payment"
+            data-icon="next"
+          ></button>
+        </div>
+      </section>
+      <footer>
+        <span class="dot"></span> Local workspace
+        <span class="version">v2.0</span>
+      </footer>
+    </aside>
+    <div id="shade"></div>
+    <main>
+      <header>
+        <div class="row">
+          <button id="menu" aria-label="Menu" data-icon="menu"></button>
+          <div>
+            <div class="row">
+              <h1 id="title">Overview</h1>
+              <span class="demo">Synthetic</span>
+            </div>
+            <p id="date"></p>
+          </div>
+        </div>
+        <div class="row tools">
+          <label id="period"
+            ><span data-icon="calendar"></span>
+            <select id="range" aria-label="Time period">
+              <option value="1">Last 24 hours</option>
+              <option value="7" selected>Last 7 days</option>
+              <option value="0">All activity</option>
+            </select></label
+          >
+          <button class="primary" id="add" data-icon="plus">
+            Analyze payment
+          </button>
+        </div>
+      </header>
+      <div role="alert" id="error" hidden></div>
+      <section id="content">
+        <div class="panel">Loading local transactions…</div>
+      </section>
+    </main>
+    <dialog id="drawer" aria-labelledby="panelTitle">
+      <div class="inline">
+        <h2 id="panelTitle"></h2>
+        <button data-icon="x" id="close" aria-label="Close"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
